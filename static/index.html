@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f2">
+    <meta name="description" content="A private, local-first studio for interview practice and real-time assistance.">
+    <title>SANJEEVV KRISHNA MEETING LAB</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css?v=202611051325">
+  </head>
+  <body>
+    <div class="site-banner"><img src="banner.jpg" alt="Sanjeev Krishna Meeting Lab"></div>
+    <div class="app-shell" id="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" data-view="overview" aria-label="SANJEEVV KRISHNA MEETING LAB home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="brand-name">SANJEEVV<span class="brand-line">KRISHNA</span><span class="brand-light brand-line">MEETING LAB</span></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span>Overview</button>
+          <button class="nav-item" data-view="practice"><span class="nav-icon">◉</span>Practice room</button>
+          <button class="nav-item" data-view="sessions"><span class="nav-icon">▤</span>My sessions <span class="nav-count" id="session-count">0</span></button>
+          <button class="nav-item" data-view="resources"><span class="nav-icon">▧</span>Reference library</button>
+          <button class="nav-item" data-view="prep"><span class="nav-icon">▦</span>Meeting prep</button>
+          <button class="nav-item" data-view="live"><span class="nav-icon">◐</span>Live assistant</button>
+          <button class="nav-item" data-view="coding"><span class="nav-icon">⌘</span>Coding help</button>
+          <button class="nav-item" data-view="career"><span class="nav-icon">✉</span>Resume &amp; cover letter</button>
+          <button class="nav-item" data-view="meetings"><span class="nav-icon">✎</span>Meeting notes <span class="nav-count" id="meeting-count">0</span></button>
+          <button class="nav-item" data-view="recorder"><span class="nav-icon">●</span>Meeting recorder</button>
+          <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>AI settings <span class="nav-count" id="ai-status">Off</span></button>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="privacy-card">
+          <span class="privacy-icon" aria-hidden="true">◈</span>
+          <strong>Your work stays yours</strong>
+          <p>Notes and your API key stay in this browser. Only answers you send for feedback go to the AI provider you chose.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">SK</div>
+          <div><strong>Sanjeevv Krishna</strong><span>Personal Lab</span></div>
+          <span class="profile-menu" aria-hidden="true">···</span>
+        </div>
+      </aside>
+
+      <main class="main-area" id="main-area">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="page-label">Overview</strong></div>
+          <div class="topbar-right">
+            <button class="overlay-toggle-btn" id="overlay-mode-toggle" title="Toggle Compact Overlay Layout">⧉ Overlay Mode</button>
+            <span class="local-status"><i></i> Saved on this device</span>
+            <button class="help-button" aria-label="About SANJEEVV KRISHNA MEETING LAB" data-action="about">?</button>
+          </div>
+        </header>
+        <div class="content" id="app"></div>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" data-action="close-modal" aria-label="Close dialog">×</button>
+        <div id="modal-content"></div>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js?v=202611051325" defer></script>
+    <script src="extras.js?v=202611051325" defer></script>
+    <script src="interview.js?v=202611051325" defer></script>
+    <script src="recorder.js?v=202611051325" defer></script>
+    <script src="auth.js?v=202611051325" defer></script>
+  </body>
+</html>

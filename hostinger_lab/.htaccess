@@ -1,0 +1,12 @@
+Options -Indexes
+DirectoryIndex router.php
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !/router\.php$
+RewriteRule ^ router.php [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+</IfModule>

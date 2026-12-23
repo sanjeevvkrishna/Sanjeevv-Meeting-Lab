@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in - SANJEEVV KRISHNA MEETING LAB</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0f1420;color:#e8ecf4;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0}
+.card{background:#182033;padding:28px;border-radius:14px;width:min(380px,92vw);box-shadow:0 10px 40px #0006}
+h1{font-size:1.1rem;margin:0 0 16px}
+label{display:block;font-size:.85rem;margin:12px 0 4px}
+input{width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #33405e;background:#0f1420;color:inherit}
+button{margin-top:16px;width:100%;padding:10px;border:0;border-radius:8px;background:#4f8cff;color:#fff;font-weight:600;cursor:pointer}
+button.link{background:none;color:#8db4ff;font-weight:400;margin-top:10px;padding:4px}
+.msg{margin-top:12px;font-size:.88rem;min-height:1.2em}
+.err{color:#ff8a8a}.ok{color:#7ee0a0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="card">
+<img src="banner.jpg" alt="Sanjeev Krishna Meeting Lab" style="display:block;width:100%;height:auto;border-radius:10px;margin-bottom:14px">
+<h1>SANJEEVV KRISHNA MEETING LAB</h1>
+
+<form id="login-form">
+<label for="email">Email</label>
+<input id="email" type="email" autocomplete="username" required>
+<label for="password">Password</label>
+<input id="password" type="password" autocomplete="current-password" required>
+<button type="submit">Sign in</button>
+<button type="button" class="link" id="forgot">Forgot password?</button>
+</form>
+
+<div id="setup-box" hidden>
+<p>No password has been created yet. We will email a one-time link to the allowed address.</p>
+<label for="setup-email">Email</label>
+<input id="setup-email" type="email" autocomplete="email">
+<button type="button" id="setup-send">Email me a link to create my password</button>
+</div>
+
+<form id="reset-form" hidden>
+<p id="reset-title">Choose a password (at least 10 characters).</p>
+<label for="new-password">New password</label>
+<input id="new-password" type="password" autocomplete="new-password" minlength="10" maxlength="72" required>
+<button type="submit">Save password</button>
+</form>
+
+<div class="msg" id="msg" role="status"></div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const msg = (text, ok) => { $("msg").textContent = text; $("msg").className = "msg " + (ok ? "ok" : "err"); };
+const post = async (url, body) => {
+  const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  let data = {}; try { data = await res.json(); } catch (e) {}
+  return { res, data };
+};
+const token = new URLSearchParams(location.search).get("token");
+
+async function init() {
+  if (token) {
+    const data = await (await fetch("api/auth/token?token=" + encodeURIComponent(token))).json();
+    $("login-form").hidden = true;
+    if (data.valid) {
+      $("reset-form").hidden = false;
+      $("reset-title").textContent = data.purpose === "setup" ? "Create your password (at least 10 characters)." : "Choose a new password (at least 10 characters).";
+    } else {
+      msg("This link is invalid or has expired. Request a new one below.", false);
+      $("setup-box").hidden = false;
+    }
+    return;
+  }
+  const state = await (await fetch("api/auth/state")).json();
+  if (!state.passwordSet) {
+    $("login-form").hidden = true;
+    $("setup-box").hidden = false;
+  }
+}
+
+$("login-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const { res, data } = await post("api/login", { email: $("email").value, password: $("password").value });
+  if (res.ok) { location.href = "./"; return; }
+  if (data.setupNeeded) { init(); }
+  msg(data.error || "Could not sign in.", false);
+});
+
+async function sendLink(email) {
+  const { res, data } = await post("api/auth/request", { email });
+  msg(data.message || data.error || "Request failed.", res.ok);
+}
+$("forgot").addEventListener("click", () => {
+  const email = $("email").value.trim();
+  if (!email) { msg("Type your email first, then click Forgot password.", false); return; }
+  sendLink(email);
+});
+$("setup-send").addEventListener("click", () => {
+  const email = $("setup-email").value.trim();
+  if (!email) { msg("Type your email address.", false); return; }
+  sendLink(email);
+});
+$("reset-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const { res, data } = await post("api/auth/reset", { token, password: $("new-password").value });
+  if (res.ok) { msg("Password saved. Redirecting to sign in...", true); setTimeout(() => { location.href = "login"; }, 1200); }
+  else msg(data.error || "Could not save the password.", false);
+});
+init();
+</script>
+</body>
+</html>

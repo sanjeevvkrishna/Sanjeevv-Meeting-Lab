@@ -1,0 +1,21 @@
+[Unit]
+Description=Sanjeevv Krishna Meeting Lab
+After=network.target
+
+[Service]
+User=www-data
+WorkingDirectory=/opt/meeting-lab
+Environment=LAB_HOST=127.0.0.1
+Environment=LAB_PORT=8000
+Environment=LAB_ALLOWED_ORIGINS=https://lab.sanjeevvkrishna.com
+# Login: create the hash with `python3 main.py --hash-password`, then paste it below.
+Environment=LAB_USERNAME=CHANGE_ME
+Environment=LAB_PASSWORD_HASH=PASTE_HASH_HERE
+# Any long random text; keeps you signed in across restarts (e.g. output of: openssl rand -hex 32)
+Environment=LAB_SECRET=CHANGE_ME_TO_RANDOM_TEXT
+ExecStart=/usr/bin/python3 /opt/meeting-lab/main.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
